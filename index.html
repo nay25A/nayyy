@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matcha Bloom | Café</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🍵 Matcha Bloom</div>
+
+    <nav>
+        <button onclick="mostrar('inicio')">Inicio</button>
+        <button onclick="mostrar('menu')">Menú</button>
+        <button onclick="mostrar('favoritos')">Favoritos ♡</button>
+        <button onclick="mostrar('contacto')">Contacto</button>
+    </nav>
+
+    <div class="acciones">
+        <button onclick="cambiarModo()" title="Cambiar tema">☾</button>
+        <button onclick="mostrar('carrito')">🛒 <span id="contador">0</span></button>
+    </div>
+</header>
+
+<!-- INICIO -->
+<section id="inicio" class="pagina activa">
+    <div class="portada">
+        <div class="portada-texto">
+            <span class="etiqueta">UN MOMENTO PARA TI 🌿</span>
+            <h1>Matcha, amor<br>y momentos bonitos.</h1>
+            <p>Un pequeño rincón donde cada bebida se prepara
+            con cariño y cada momento sabe mejor.</p>
+            <button class="principal" onclick="mostrar('menu')">
+                Explorar menú →
+            </button>
+        </div>
+        <div class="portada-imagen">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=1000&q=80"
+            alt="Matcha">
+        </div>
+    </div>
+
+    <div class="bienvenida">
+        <h2>Bienvenida a Matcha Bloom ♡</h2>
+        <p>Disfruta sabores únicos, bebidas frescas y postres
+        preparados para alegrarte el día.</p>
+    </div>
+
+    <div class="beneficios">
+        <div>🌱<h3>Ingredientes frescos</h3>
+        <p>Sabores deliciosos</p></div>
+
+        <div>🍵<h3>Matcha de calidad</h3>
+        <p>Un sabor especial</p></div>
+
+        <div>🌷<h3>Hecho con amor</h3>
+        <p>Para tus momentos favoritos</p></div>
+    </div>
+
+    <button class="principal" onclick="mostrar('menu')">
+        Descubre nuestras bebidas
+    </button>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="pagina">
+    <div class="encabezado">
+        <span class="etiqueta">SABORES QUE ENAMORAN</span>
+        <h1>Nuestro menú</h1>
+        <p>Encuentra tu bebida favorita ♡</p>
+    </div>
+
+    <input type="text" id="buscar"
+    placeholder="🔎 Buscar bebida o postre...">
+
+    <div class="filtros">
+        <button onclick="filtrar('Todos')">Todos</button>
+        <button onclick="filtrar('Bebidas')">Bebidas</button>
+        <button onclick="filtrar('Postres')">Postres</button>
+    </div>
+
+    <div id="productos" class="productos"></div>
+</section>
+
+<!-- FAVORITOS -->
+<section id="favoritos" class="pagina">
+    <div class="encabezado">
+        <span class="etiqueta">TUS PREFERIDOS</span>
+        <h1>Mis favoritos ♡</h1>
+        <p>Guarda lo que más te gusta.</p>
+    </div>
+
+    <div id="listaFavoritos" class="productos"></div>
+</section>
+
+<!-- CARRITO -->
+<section id="carrito" class="pagina">
+    <div class="encabezado">
+        <span class="etiqueta">TU PEDIDO</span>
+        <h1>Mi carrito 🛒</h1>
+    </div>
+
+    <div class="carrito-contenido">
+        <div id="detalle"></div>
+        <h2 id="total">Total: $0 MXN</h2>
+        <button class="principal" onclick="vaciar()">
+            Vaciar carrito
+        </button>
+        <button onclick="mostrar('menu')">
+            Seguir explorando
+        </button>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="pagina">
+    <div class="encabezado">
+        <span class="etiqueta">NOS ENCANTA LEERTE</span>
+        <h1>Contáctanos 💌</h1>
+        <p>Déjanos un mensaje.</p>
+    </div>
+
+    <form id="formulario">
+        <input type="text" id="nombre"
+        placeholder="Tu nombre" required>
+
+        <input type="email" id="correo"
+        placeholder="Tu correo" required>
+
+        <textarea id="mensaje"
+        placeholder="Escribe tu mensaje..." required></textarea>
+
+        <button class="principal" type="submit">
+            Enviar mensaje ♡
+        </button>
+    </form>
+</section>
+
+<footer>
+    <h2>🍵 Matcha Bloom</h2>
+    <p>Un poquito de matcha, un poquito de amor.</p>
+    <p>© 2026 Matcha Bloom</p>
+</footer>
+
+<script>
+const bebidas = [
+    {
+        nombre:"Matcha Latte",
+        precio:65,
+        categoria:"Bebidas",
+        imagen:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        nombre:"Matcha Fresa",
+        precio:75,
+        categoria:"Bebidas",
+        imagen:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        nombre:"Matcha Frío",
+        precio:60,
+        categoria:"Bebidas",
+        imagen:"https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        nombre:"Matcha Vainilla",
+        precio:70,
+        categoria:"Bebidas",
+        imagen:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        nombre:"Cheesecake",
+        precio:55,
+        categoria:"Postres",
+        imagen:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        nombre:"Galletitas",
+        precio:35,
+        categoria:"Postres",
+        imagen:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"
+    }
+];
+
+let carrito=[];
+let favoritos=[];
+let categoriaActual="Todos";
+
+function mostrar(id){
+    document.querySelectorAll(".pagina").forEach(p=>{
+        p.classList.remove("activa");
+    });
+
+    document.getElementById(id).classList.add("activa");
+
+    if(id==="carrito"){
+        actualizarCarrito();
+    }
+
+    if(id==="favoritos"){
+        actualizarFavoritos();
+    }
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function filtrar(cat){
+    categoriaActual=cat;
+    actualizarProductos();
+}
+
+function actualizarProductos(){
+    const texto=document.getElementById("buscar").value.toLowerCase();
+
+    const lista=bebidas.filter(p=>
+        (categoriaActual==="Todos" || p.categoria===categoriaActual) &&
+        p.nombre.toLowerCase().includes(texto)
+    );
+
+    const contenedor=document.getElementById("productos");
+    contenedor.innerHTML="";
+
+    lista.forEach(p=>{
+        const card=document.createElement("article");
+        card.className="card";
+
+        const imagen=document.createElement("img");
+        imagen.src=p.imagen;
+        imagen.alt=p.nombre;
+
+        const nombre=document.createElement("h3");
+        nombre.textContent=p.nombre;
+
+        const precio=document.createElement("p");
+        precio.textContent="$"+p.precio+" MXN";
+
+        const agregar=document.createElement("button");
+        agregar.className="principal";
+        agregar.textContent="Agregar al carrito";
+        agregar.onclick=()=>agregarCarrito(p);
+
+        const fav=document.createElement("button");
+        fav.className="favorito";
+        fav.textContent=favoritos.includes(p.nombre)?"♥️":"♡";
+        fav.onclick=()=>toggleFavorito(p.nombre);
+
+        card.append(imagen,nombre,precio,agregar,fav);
+        contenedor.appendChild(card);
+    });
+}
+
+document.getElementById("buscar").addEventListener("input",actualizarProductos);
+
+function agregarCarrito(p){
+    carrito.push(p);
+    actualizarContador();
+    alert(p.nombre+" se agregó a tu carrito ♡");
+}
+
+function actualizarContador(){
+    document.getElementById("contador").textContent=carrito.length;
+}
+
+function actualizarCarrito(){
+    const detalle=document.getElementById("detalle");
+    detalle.innerHTML="";
+    let suma=0;
+
+    if(carrito.length===0){
+        detalle.innerHTML="<p>Tu carrito está vacío ♡</p>";
+    }
+
+    carrito.forEach((p,i)=>{
+        suma+=p.precio;
+
+        const fila=document.createElement("div");
+        fila.className="fila-carrito";
+
+        const texto=document.createElement("span");
+        texto.textContent=p.nombre+" — $"+p.precio;
+
+        const quitar=document.createElement("button");
+        quitar.textContent="Quitar";
+        quitar.onclick=()=>{
+            carrito.splice(i,1);
+            actualizarContador();
+            actualizarCarrito();
+        };
+
+        fila.append(texto,quitar);
+        detalle.appendChild(fila);
+    });
+
+    document.getElementById("total").textContent=
+    "Total: $"+suma+" MXN";
+}
+
+function vaciar(){
+    carrito=[];
+    actualizarContador();
+    actualizarCarrito();
+}
+
+function toggleFavorito(nombre){
+    if(favoritos.includes(nombre)){
+        favoritos=favoritos.filter(f=>f!==nombre);
+    }else{
+        favoritos.push(nombre);
+    }
+
+    actualizarProductos();
+    actualizarFavoritos();
+}
+
+function actualizarFavoritos(){
+    const contenedor=document.getElementById("listaFavoritos");
+    contenedor.innerHTML="";
+
+    const lista=bebidas.filter(p=>favoritos.includes(p.nombre));
+
+    if(lista.length===0){
+        contenedor.innerHTML="<p>Aún no tienes favoritos ♡</p>";
+        return;
+    }
+
+    lista.forEach(p=>{
+        const card=document.createElement("article");
+        card.className="card";
+
+        const imagen=document.createElement("img");
+        imagen.src=p.imagen;
+        imagen.alt=p.nombre;
+
+        const nombre=document.createElement("h3");
+        nombre.textContent=p.nombre;
+
+        const precio=document.createElement("p");
+        precio.textContent="$"+p.precio+" MXN";
+
+        const agregar=document.createElement("button");
+        agregar.className="principal";
+        agregar.textContent="Agregar al carrito";
+        agregar.onclick=()=>agregarCarrito(p);
+
+        const quitar=document.createElement("button");
+        quitar.textContent="Quitar ♥️";
+        quitar.onclick=()=>toggleFavorito(p.nombre);
+
+        card.append(imagen,nombre,precio,agregar,quitar);
+        contenedor.appendChild(card);
+    });
+}
+
+function cambiarModo(){
+    document.body.classList.toggle("oscuro");
+}
+
+document.getElementById("formulario").addEventListener("submit",e=>{
+    e.preventDefault();
+    alert("¡Gracias por tu mensaje! 💌");
+    e.target.reset();
+});
+
+actualizarProductos();
+actualizarFavoritos();
+actualizarContador();
+</script>
+
+</body>
+</html>

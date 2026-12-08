@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> <meta charset="UTF-8"> <title> mi lista de tareas</title></head>
+<body>
+
+<div id="app">
+
+    <h1>mi lista de tareas</h1>
+    <p>escribe una tarea que necesitas realizar:</p>
+    <input
+    type="text"
+    v-model="nuevatarea"
+    placeholder="escribe una tarea..."
+    v-on:keyup.enter="agragartarea"
+
+>
+<button v-on:click="agragartarea">
+    agregar
+</button>
+<h3>mis actividades:</h3>
+
+<ul>
+
+    <li v-for="(tarea, index) in tarea" :key="index">
+    {{ tarea.nombre }}
+    <button v-on:click="marcartarea(index)">
+        {{ tarea.completada ? 'deshacer' : 'teminar' }}
+    </button>
+    <button v-on:click="eliminartarea(index)">
+        eliminar
+    </button>
+    <span v-if="tarea.completada">
+        - tarea terminada
+    </span>
+
+    </li>
+
+</ul>
+
+<p v-if="tarea.length === 0">
+    no tienes tareas registradas.
+</p>
+<h3>estadisticas</h3>
+<p>total de tareas: {{ tareas.length }}</p>
+<p>pendientes: {{ pendientes }}</p>
+<p>terminadas: {{ terminadas }}</p>
+</div>
+
+<script src="htt://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script src="main1.js"></script>
+
+
+</body>
+</html>
